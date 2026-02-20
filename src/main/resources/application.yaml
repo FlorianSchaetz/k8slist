@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: sample
+  config:
+    import: "kubernetes:"
+  cloud:
+    kubernetes:
+      config:
+        fail-fast: true
+        read-type: single
+        sources:
+          - name: k8slist
+            namespace: default
+        enabled: true
+
+  main:
+    cloud-platform: kubernetes
